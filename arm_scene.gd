@@ -5,6 +5,7 @@ extends Node2D
 @export var speed = 0.05
 @export var int_arm_order = 0
 var is_odd = -1
+@export var arduino_enabled: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -21,10 +22,15 @@ func _process(delta):
 	
 	speed = 0.05 + int_arm_order/1.8
 	current_arm_selected.set_material(load("res://selected_interactable.tres"))
-	
-	var x_direction = Input.get_axis("right", "left")
-	var y_direction = Input.get_axis("up", "down")
-	dir_vect = Vector2( y_direction, x_direction)
+	var x_direction
+	var y_direction
+	if(!arduino_enabled):
+		x_direction = Input.get_axis("right", "left")
+		y_direction = Input.get_axis("up", "down")
+	else:
+		x_direction = Globals.x_Value
+		y_direction = Globals.y_Value
+	dir_vect = Vector2( y_direction, x_direction).normalized()
 	var new_rotation = atan2(0 + dir_vect.y, 0 + dir_vect.x)
 	if(int_arm_order != 0):
 		new_rotation = new_rotation - current_arm_selected.get_parent().rotation

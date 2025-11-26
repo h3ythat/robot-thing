@@ -87,9 +87,10 @@ sprite_frames = SubResource("SpriteFrames_7vm13")
 frame = 2
 offset = Vector2(-1, -28)
 
-[node name="Area2D" type="Area2D" parent="Sprite2D/AnimatedSprite2D"]
+[node name="Area2D" type="Area2D" parent="Sprite2D/AnimatedSprite2D" node_paths=PackedStringArray("arduiNode")]
 position = Vector2(1, -47)
 script = ExtResource("5_pmb57")
+arduiNode = NodePath("../../../buttonTest")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/AnimatedSprite2D/Area2D"]
 shape = SubResource("CircleShape2D_tlfvt")
@@ -106,6 +107,7 @@ offset = Vector2(-1, -28)
 
 [node name="buttonTest" type="Node2D" parent="."]
 script = ExtResource("7_d8rey")
+arduinoUse = true
 
 [node name="ColorPickerButton" type="ColorPickerButton" parent="buttonTest"]
 offset_right = 8.0
