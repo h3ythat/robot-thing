@@ -73,6 +73,7 @@ animations = [{
 script = ExtResource("1_tlfvt")
 current_arm_selected = NodePath("Sprite2D")
 the_arm = [NodePath("Sprite2D"), NodePath("Sprite2D/AnimatedSprite2D")]
+arduino_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

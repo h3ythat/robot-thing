@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{7CB3556B-1605-432B-BCDF-A4341D3FD84C}|robot_thing.csproj|c:\\users\\23dewana\\documents\\robot-thing\\buttontest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7CB3556B-1605-432B-BCDF-A4341D3FD84C}|robot_thing.csproj|solutionrelative:buttontest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CB3556B-1605-432B-BCDF-A4341D3FD84C}|robot_thing.csproj|c:\\users\\23dewana\\documents\\robot-thing\\arduino_scripts\\read.ino||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7CB3556B-1605-432B-BCDF-A4341D3FD84C}|robot_thing.csproj|solutionrelative:arduino_scripts\\read.ino||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +18,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Read.ino",
+              "DocumentMoniker": "C:\\Users\\23Dewana\\Documents\\robot-thing\\arduino_scripts\\Read.ino",
+              "RelativeDocumentMoniker": "arduino_scripts\\Read.ino",
+              "ToolTip": "C:\\Users\\23Dewana\\Documents\\robot-thing\\arduino_scripts\\Read.ino",
+              "RelativeToolTip": "arduino_scripts\\Read.ino",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-26T09:30:50.507Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
@@ -28,7 +45,7 @@
               "RelativeDocumentMoniker": "ButtonTest.cs",
               "ToolTip": "C:\\Users\\23Dewana\\Documents\\robot-thing\\ButtonTest.cs",
               "RelativeToolTip": "ButtonTest.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAQwBwAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAuwBoAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-25T13:16:24.479Z",
               "EditorCaption": ""

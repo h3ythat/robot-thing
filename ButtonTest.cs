@@ -12,6 +12,8 @@ public partial class ButtonTest : Node2D
 	public int xValue = 50;
 	[Export]
 	public int yValue = 50;
+	[Export]
+	public bool pressed = false;
 	// Called when the node enters the scene tree for the first time.
 	SerialPort serialPort;
 	Label label;
@@ -20,7 +22,7 @@ public partial class ButtonTest : Node2D
 	{
 		label = GetNode<Label>("Label");
 		serialPort = new SerialPort();
-		serialPort.PortName = "COM5";
+		serialPort.PortName = "COM7";
 		serialPort.BaudRate = 9600;
 		serialPort.Open();
 	}
@@ -61,6 +63,10 @@ public partial class ButtonTest : Node2D
 				{
 					string new_str = data.Substring(3);
 					yValue = new_str.ToInt();
+				}
+				if (data.StartsWith("pressed"))
+				{
+					pressed = true;
 				}
 			}
 		}
