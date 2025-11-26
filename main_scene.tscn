@@ -1,0 +1,219 @@
+[gd_scene load_steps=22 format=3 uid="uid://b47m3kvo77rds"]
+
+[ext_resource type="Texture2D" uid="uid://c1twuljcutcff" path="res://factory_bckground.jpg" id="1_0f027"]
+[ext_resource type="Script" uid="uid://dmhgf7soy7yhx" path="res://main_scene.gd" id="1_nfk4m"]
+[ext_resource type="Texture2D" uid="uid://ddodg5h04ea16" path="res://conveyor_anim.png" id="2_8mm7a"]
+[ext_resource type="Texture2D" uid="uid://bnaurbsaes7va" path="res://discard box.png" id="3_hq1ik"]
+[ext_resource type="Texture2D" uid="uid://c1anqggwbmdmj" path="res://box_type.png" id="4_nfk4m"]
+[ext_resource type="Script" uid="uid://dt6vxlomyjvps" path="res://item_spawner.gd" id="5_66tet"]
+[ext_resource type="PackedScene" uid="uid://cud8limurn47b" path="res://node_2d.tscn" id="6_hq1ik"]
+[ext_resource type="Script" uid="uid://bg8nxg6ga8wtn" path="res://bin.gd" id="6_qwutr"]
+[ext_resource type="PackedScene" uid="uid://xqn53o3gcq51" path="res://arm_scene.tscn" id="8_66tet"]
+[ext_resource type="PhysicsMaterial" uid="uid://bb1qdaokh4vly" path="res://bouncy_walls.tres" id="9_7ycvg"]
+[ext_resource type="PhysicsMaterial" uid="uid://cxttge4vxggsv" path="res://bouncy_conveyer.tres" id="9_wr18j"]
+[ext_resource type="Script" uid="uid://bujglrvch10wx" path="res://point_counter.gd" id="12_671wp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ycvg"]
+atlas = ExtResource("2_8mm7a")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr18j"]
+atlas = ExtResource("2_8mm7a")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwutr"]
+atlas = ExtResource("2_8mm7a")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_671wp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ycvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr18j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwutr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mo76n"]
+height = 66.587524
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ycvg"]
+size = Vector2(928, 84)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_671wp"]
+bg_color = Color(0, 0, 0, 0.54509807)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="Theme" id="Theme_mo76n"]
+Label/styles/normal = SubResource("StyleBoxFlat_671wp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_42l1d"]
+font_size = 64
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_nfk4m")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.41568628)
+offset_left = -816.0
+offset_top = -358.0
+offset_right = 751.0
+offset_bottom = 324.0
+texture = ExtResource("1_0f027")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(224.00002, -26)
+scale = Vector2(21.439453, 10.515626)
+sprite_frames = SubResource("SpriteFrames_671wp")
+frame_progress = 0.7120074
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-435, 194)
+scale = Vector2(3.875, 3.7421875)
+texture = ExtResource("3_hq1ik")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D"]
+scale = Vector2(1.0000001, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+position = Vector2(-3.0967743, -2.672234)
+rotation = -1.5618906
+shape = SubResource("CapsuleShape2D_mo76n")
+
+[node name="BoxType_Red" type="Sprite2D" parent="."]
+modulate = Color(0.99980634, 0.25669506, 0.23226744, 1)
+texture_filter = 1
+position = Vector2(-174.07115, 300.0047)
+scale = Vector2(2.685277, 2.8438973)
+texture = ExtResource("4_nfk4m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BoxType_Red"]
+position = Vector2(1.3117964, -47.315666)
+scale = Vector2(0.2623593, 0.24772601)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BoxType_Red/StaticBody2D"]
+position = Vector2(-118.000015, 166)
+scale = Vector2(3.811567, 4.036718)
+polygon = PackedVector2Array(3.1483135, -0.49545288, 11.543812, 35.672543, 47.224674, 35.672543, 58.243767, -4.211342, 60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="Area2D" type="Area2D" parent="BoxType_Red"]
+script = ExtResource("6_qwutr")
+accepted_item_type = "red"
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="BoxType_Red/Area2D"]
+position = Vector2(-29.646603, -6.1931534)
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="BoxType_Green" type="Sprite2D" parent="."]
+modulate = Color(0, 0.9019787, 0.10220254, 1)
+texture_filter = 1
+position = Vector2(95.928856, 303.0047)
+scale = Vector2(2.685277, 2.8438973)
+texture = ExtResource("4_nfk4m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BoxType_Green"]
+position = Vector2(1.3117964, -47.315666)
+scale = Vector2(0.2623593, 0.24772601)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BoxType_Green/StaticBody2D"]
+position = Vector2(-118.000015, 166)
+scale = Vector2(3.811567, 4.036718)
+polygon = PackedVector2Array(3.1483135, -0.49545288, 11.543812, 35.672543, 47.224674, 35.672543, 58.243767, -4.211342, 60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="Area2D" type="Area2D" parent="BoxType_Green"]
+script = ExtResource("6_qwutr")
+accepted_item_type = "green"
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="BoxType_Green/Area2D"]
+position = Vector2(-29.64661, -6.1931534)
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="BoxType_Blue" type="Sprite2D" parent="."]
+modulate = Color(0.23849267, 0.7474684, 0.99999994, 1)
+texture_filter = 1
+position = Vector2(345.92886, 296.0047)
+scale = Vector2(2.685277, 2.8438973)
+texture = ExtResource("4_nfk4m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BoxType_Blue"]
+position = Vector2(1.3117964, -47.315666)
+scale = Vector2(0.2623593, 0.24772601)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BoxType_Blue/StaticBody2D"]
+position = Vector2(-118.000015, 166)
+scale = Vector2(3.811567, 4.036718)
+polygon = PackedVector2Array(3.1483135, -0.49545288, 11.543812, 35.672543, 47.224674, 35.672543, 58.243767, -4.211342, 60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="Area2D" type="Area2D" parent="BoxType_Blue"]
+script = ExtResource("6_qwutr")
+accepted_item_type = "blue"
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="BoxType_Blue/Area2D"]
+position = Vector2(-29.646606, -6.1931534)
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(60.34264, -3.715889, 49.061188, 37.406628, 8.9202175, 37.406628, 0.26236153, 0.24772644)
+
+[node name="ItemSpawner" type="Node2D" parent="."]
+position = Vector2(492, -206)
+script = ExtResource("5_66tet")
+
+[node name="Timer" type="Timer" parent="ItemSpawner"]
+wait_time = 5.0
+autostart = true
+
+[node name="Node2D" parent="." instance=ExtResource("6_hq1ik")]
+position = Vector2(489.99997, -203.99998)
+
+[node name="arm" parent="." instance=ExtResource("8_66tet")]
+position = Vector2(105, -334)
+rotation = 3.1519272
+scale = Vector2(4.17831, 4.17831)
+
+[node name="conveyor" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+physics_material_override = ExtResource("9_wr18j")
+constant_linear_velocity = Vector2(-150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="conveyor"]
+position = Vector2(127, 133)
+shape = SubResource("RectangleShape2D_7ycvg")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(-633, -278)
+physics_material_override = ExtResource("9_7ycvg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2"]
+polygon = PackedVector2Array(44, -338, 1219, -368, 1232, 732, 1216, 732, 1194, -342, 60, -289, 58, 719, 1216, 715, 1215, 733, 44, 732, 51, -44)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -551.0
+offset_top = -315.0
+offset_right = -81.0
+offset_bottom = -227.0
+theme = SubResource("Theme_mo76n")
+text = "Score: "
+label_settings = SubResource("LabelSettings_42l1d")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("12_671wp")
+
+[connection signal="body_entered" from="BoxType_Blue/Area2D" to="BoxType_Blue/Area2D" method="_on_body_entered"]
+[connection signal="timeout" from="ItemSpawner/Timer" to="ItemSpawner" method="_on_timer_timeout"]

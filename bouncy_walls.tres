@@ -1,0 +1,4 @@
+[gd_resource type="PhysicsMaterial" format=3 uid="uid://bb1qdaokh4vly"]
+
+[resource]
+bounce = 3.9

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cud8limurn47b"]
+
+[ext_resource type="Script" uid="uid://n7p1a00vn6m6" path="res://products.gd" id="1_0e48y"]
+
+[node name="Node2D" type="Node2D"]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_0e48y")
